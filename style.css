@@ -1,0 +1,72 @@
+/*
+VOICE: calm, school-ready, clear — a teacher's course site
+IDEA: a flowchart notebook — lessons are steps of an algorithm
+PICTURE: a drawn flowchart (Αρχή → Ενότητα 1 → Ενότητα 2 → Τέλος) in the top band
+COLOUR and TYPE: sky field, white panels, deep ink, orange accent; Outfit + Inter (Greek subsets)
+LAYOUT: colour band with title + picture, tabs beneath, lesson cards in a grid
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1726);--panel:light-dark(#f3f8fc,#122238);
+  --ink:light-dark(#10223a,#e8f1fa);--muted:light-dark(#4a5d75,#a9bccf);
+  --sky:light-dark(#4fb3e8,#1d5f8a);--skyink:light-dark(#10223a,#ffffff);
+  --acc:#ff7a1a;--line:light-dark(#d5e3ef,#24384f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top band */
+.top{background:var(--sky);color:var(--skyink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{font-size:15px;opacity:.85;margin:0 0 10px}
+.top h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.top p.lead{font-size:17px;max-width:60ch;margin:16px 0 0}
+.flow{width:100%;height:auto;display:block}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr}}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--line);margin-bottom:28px}
+.tab{appearance:none;border:0;background:none;font:600 17px/1.2 Outfit,Inter,sans-serif;color:var(--muted);
+  padding:14px 18px;min-height:48px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.tab:hover{color:var(--ink)}
+.panel[hidden]{display:none}
+.panel>p{color:var(--muted);margin:0 0 20px;max-width:70ch}
+
+/* lesson cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;list-style:none;padding:0;margin:0}
+.card{display:flex;flex-direction:column;gap:10px;height:100%;padding:22px;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px light-dark(#10223a22,#00000066)}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font:700 18px Outfit,sans-serif}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.go{margin-top:auto;font-weight:600;color:var(--ink)}
+
+/* lesson page */
+.crumb{font-size:15px;margin:0 0 14px}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.lesson{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:800px){.lesson{grid-template-columns:1fr}}
+.lesson h2{font-size:24px;margin:0 0 12px}
+.lesson section{margin-bottom:32px}
+.lesson ul{padding-left:1.2em;margin:0}
+.lesson li{margin:6px 0}
+.note{font-size:14px;color:var(--muted);margin:0 0 20px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:20px;color:var(--muted)}
+.aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;align-self:start}
+.aside h2{font-size:19px}
+.aside ol{padding-left:1.3em;margin:0}
+.aside li{margin:8px 0}
+.aside li.cur{font-weight:700}
+.aside li.cur a{text-decoration:none}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:2px solid var(--line);padding-top:20px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--panel);
+  border:1px solid var(--line);text-decoration:none;font-weight:600}
+.pager a:hover{border-color:var(--acc)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
