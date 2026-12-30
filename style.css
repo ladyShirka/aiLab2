@@ -88,3 +88,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 @media(max-width:600px){.tab{max-width:none;flex:1 1 45%}}
 .num{align-self:flex-start}
 @media(min-width:601px){.tabs{flex-wrap:nowrap}.tab{flex:1 1 0;max-width:none;padding:12px 12px}}
+
+/* hero list of fields follows the selected tab */
+.fld{cursor:pointer}
+.fld .fb{fill:#fff;transition:fill .2s}.fld .fc{fill:#10223a}.fld .fn{fill:#fff}.fld .ft{fill:#10223a}
+.fld.on .fb{fill:#ff7a1a}.fld.on .fc{fill:#fff}.fld.on .fn{fill:#ff7a1a}.fld.on .ft{fill:#fff}
+.fld:hover:not(.on) .fb{fill:#fde3d2}
